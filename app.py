@@ -6,6 +6,7 @@ import plotly.express as px
 import pandas as pd
 import matplotlib.pyplot as plt
 from mpmath import fp
+import socket
 
 # 设置页面配置
 st.set_page_config(
@@ -57,6 +58,22 @@ st.markdown("""
 本程序旨在直观展示黎曼ζ函数的定义、解析延拓以及著名的**黎曼猜想**。
 通过交互式图表，您可以探索复平面上的函数行为、临界带以及非平凡零点的分布。
 """)
+
+try:
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.connect(('8.8.8.8', 80))
+    ip = s.getsockname()[0]
+    s.close()
+except Exception:
+    try:
+        ip = socket.gethostbyname(socket.gethostname())
+    except Exception:
+        ip = "127.0.0.1"
+col_addr1, col_addr2 = st.columns([1, 1])
+with col_addr1:
+    st.write("在本机访问: http://localhost:8501")
+with col_addr2:
+    st.write(f"在其他设备访问: http://{ip}:8501")
 
 tabs = st.tabs(["1. 定义与收敛", "2. 全局景观 (3D)", "3. 临界带与零点", "4. 黎曼猜想解读"])
 
@@ -253,4 +270,3 @@ with tabs[3]:
         
         这意味着如果我们找到一个不在临界线上的零点，我们对素数分布的预测精度将大幅下降。
         """)
-
